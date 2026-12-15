@@ -77,7 +77,7 @@ and for 190 of 600 with `abs(s)` up to 140, where the values can be huge and the
 [h4 Implementation]
 
 The function sums `N` terms of the series, with `(a + k)^(-s) = exp(-s ln(a + k))` in the working arithmetic (for double-word `exp`, `log`, `sin` and `cos` are in `boost/math/tools/double_word_functions.hpp`)
-and adds `w^(1-s)/(s-1) + w^(-s)/2` and up to `40 + digits/2` terms of the Bernoulli series, with `w = a + N`; `N` grows
+and adds `w^(1-s)/(s-1) + w^(-s)/2` and up to 60 terms (double-word) or `40 + digits/2` terms (the other types) of the Bernoulli series, with `w = a + N`; `N` grows
 until the first omitted term is below the precision of the working arithmetic. For `abs(s - 1) < 0.5` the pole is split off and
 `(w^(1-s) - 1)/(s - 1)` is evaluated by its Taylor series, so that the result is accurate to the last digit at `s = 1 + 1e-30`.
 
